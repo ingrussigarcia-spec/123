@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiencia Empresarial - Candidatos Presidenciales 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(to bottom right, #f8fafc, #e2e8f0);
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #1e293b;
+            margin-bottom: 0.75rem;
+        }
+
+        .header h2 {
+            font-size: 1.875rem;
+            color: #475569;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #64748b;
+            max-width: 42rem;
+            margin: 1rem auto 0;
+        }
+
+        /* Métricas Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+        }
+
+        .metric-card.blue {
+            border-left: 4px solid #3b82f6;
+        }
+
+        .metric-card.purple {
+            border-left: 4px solid #a855f7;
+        }
+
+        .metric-card.green {
+            border-left: 4px solid #22c55e;
+        }
+
+        .metric-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-header svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .metric-header h3 {
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .metric-card p {
+            font-size: 0.875rem;
+            color: #475569;
+        }
+
+        /* Filtros */
+        .filters {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filters-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filters-label {
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active-total {
+            background: #1e293b;
+            color: white;
+        }
+
+        .filter-btn.active-empresa {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .filter-btn.active-producto {
+            background: #a855f7;
+            color: white;
+        }
+
+        .filter-btn.active-riqueza {
+            background: #22c55e;
+            color: white;
+        }
+
+        .filter-btn.inactive {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .filter-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* Tabla */
+        .table-container {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #1e293b;
+            color: white;
+        }
+
+        th {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        th.center {
+            text-align: center;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        td {
+            padding: 1rem 1.5rem;
+        }
+
+        td.center {
+            text-align: center;
+        }
+
+        .progress-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .progress-bar {
+            width: 80px;
+            height: 0.5rem;
+            background: #e2e8f0;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 9999px;
+            transition: width 0.3s;
+        }
+
+        .progress-fill.blue {
+            background: #3b82f6;
+        }
+
+        .progress-fill.purple {
+            background: #a855f7;
+        }
+
+        .progress-fill.green {
+            background: #22c55e;
+        }
+
+        .progress-text {
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .total-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .perfil-text {
+            font-size: 0.875rem;
+            color: #475569;
+        }
+
+        /* Detalles expandibles */
+        .details-row {
+            background: #f8fafc;
+        }
+
+        .details-content {
+            padding: 1.5rem;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .detail-section h4 {
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .detail-section h4 svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .detail-section p {
+            font-size: 0.875rem;
+            color: #475569;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        .footer p {
+            margin-top: 0.5rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .header h2 {
+                font-size: 1.5rem;
+            }
+
+            table {
+                font-size: 0.875rem;
+            }
+
+            th, td {
+                padding: 0.75rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Experiencia Empresarial</h1>
+            <h2>Candidatos Presidencia Colombia 2026</h2>
+            <p>Análisis de experiencia empresarial basado en creación de empresas, productos y riqueza</p>
+        </div>
+
+        <!-- Métricas -->
+        <div class="metrics-grid">
+            <div class="metric-card blue">
+                <div class="metric-header">
+                    <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" style="color: #3b82f6;">
+                        <path d="M3 21h18"></path>
+                        <path d="M9 8h1"></path>
+                        <path d="M14 8h1"></path>
+                        <path d="M9 12h1"></path>
+                        <path d="M14 12h1"></path>
+                        <path d="M9 16h1"></path>
+                        <path d="M14 16h1"></path>
+                        <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"></path>
+                    </svg>
+                    <h3>Creación de Empresa</h3>
+                </div>
+                <p>35% del puntaje total</p>
+            </div>
+            <div class="metric-card purple">
+                <div class="metric-header">
+                    <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" style="color: #a855f7;">
+                        <path d="M16.5 9.4 7.55 4.24"></path>
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.29 7 12 12 20.71 7"></polyline>
+                        <line x1="12" y1="22" x2="12" y2="12"></line>
+                    </svg>
+                    <h3>Creación de Producto</h3>
+                </div>
+                <p>35% del puntaje total</p>
+            </div>
+            <div class="metric-card green">
+                <div class="metric-header">
+                    <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" style="color: #22c55e;">
+                        <line x1="12" y1="2" x2="12" y2="22"></line>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                    <h3>Creación de Riqueza</h3>
+                </div>
+                <p>30% del puntaje total</p>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filters">
+            <div class="filters-content">
+                <span class="filters-label">Ordenar por:</span>
+                <button class="filter-btn active-total" data-sort="total">Puntaje Total</button>
+                <button class="filter-btn inactive" data-sort="empresa">Empresas</button>
+                <button class="filter-btn inactive" data-sort="producto">Productos</button>
+                <button class="filter-btn inactive" data-sort="riqueza">Riqueza</button>
+            </div>
+        </div>
+
+        <!-- Tabla -->
+        <div class="table-container">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Posición</th>
+                            <th>Candidato</th>
+                            <th class="center">Empresas</th>
+                            <th class="center">Productos</th>
+                            <th class="center">Riqueza</th>
+                            <th class="center">Total</th>
+                            <th>Perfil</th>
+                        </tr>
+                    </thead>
+                    <tbody id="candidatosTable">
+                        <!-- Se llenará dinámicamente con JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Metodología: Creación de Empresa (35%) + Creación de Producto (35%) + Creación de Riqueza (30%)</p>
+            <p>Datos actualizados a octubre 2025</p>
+        </div>
+    </div>
+
+    <script>
+        const candidatos = [
+            {
+                nombre: "Abelardo de la Espriella",
+                empresa: 10,
+                producto: 10,
+                riqueza: 10,
+                total: 10.00,
+                perfil: "Empresario Consolidado",
+                color: "#10b981",
+                detalles: {
+                    empresas: "6 empresas (De La Espriella Lawyers, Ron Defensor, Vino Fratellone, De La Espriella Style, Restaurante Místico, etc.)",
+                    productos: "Ron Defensor, Vino Fratellone, Colección Sempre Avanti, Álbum Navegante, Libros",
+                    patrimonio: "~$10 millones USD"
+                }
+            },
+            {
+                nombre: "María Fernanda Cabal",
+                empresa: 6,
+                producto: 4,
+                riqueza: 6,
+                total: 5.30,
+                perfil: "Empresaria en Desarrollo",
+                color: "#f59e0b",
+                detalles: {
+                    empresas: "Student Travel Center (fundada 2003)",
+                    productos: "Servicios viajes estudiantiles, Programa 'Una Vaca por la Paz'",
+                    patrimonio: "$2.374 millones COP líquido"
+                }
+            },
+            {
+                nombre: "Roy Barreras",
+                empresa: 6,
+                producto: 2,
+                riqueza: 6,
+                total: 4.00,
+                perfil: "Emprendedor Inicial",
+                color: "#fb923c",
+                detalles: {
+                    empresas: "Barreras Medicina Alternativa (IPS Cali, 79% propiedad)",
+                    productos: "Servicios medicina alternativa, Libro 'Roy, de abajo hacia arriba'",
+                    patrimonio: "$4.570 millones COP"
+                }
+            },
+            {
+                nombre: "Daniel Quintero",
+                empresa: 4,
+                producto: 0,
+                riqueza: 4,
+                total: 2.40,
+                perfil: "Experiencia Mínima",
+                color: "#ef4444",
+                detalles: {
+                    empresas: "Intrasoft Limitada (2005), Fundación Piensa Verde",
+                    productos: "Sin registro",
+                    patrimonio: "Casa $3.000 millones"
+                }
+            },
+            {
+                nombre: "Miguel Uribe Londoño",
+                empresa: 2,
+                producto: 0,
+                riqueza: 10,
+                total: 1.90,
+                perfil: "Experiencia Mínima (Herencia)",
+                color: "#ef4444",
+                detalles: {
+                    empresas: "15 empresas constituidas en un día (mismo objeto social)",
+                    productos: "Sin registro",
+                    patrimonio: "Herencia familiar"
+                }
+            },
+            {
+                nombre: "Mauricio Cárdenas",
+                empresa: 0,
+                producto: 0,
+                riqueza: 6,
+                total: 1.20,
+                perfil: "Experiencia Mínima",
+                color: "#ef4444",
+                detalles: {
+                    empresas: "Sin registro",
+                    productos: "Sin registro",
+                    patrimonio: "$2.000 millones COP"
+                }
+            },
+            {
+                nombre: "Sergio Fajardo",
+                empresa: 0,
+                producto: 0,
+                riqueza: 6,
+                total: 0.80,
+                perfil: "Sin Experiencia Empresarial",
+                color: "#dc2626",
+                detalles: {
+                    empresas: "Sin registro",
+                    productos: "Libro 'El Poder de la Decencia'",
+                    patrimonio: "Salarios académicos"
+                }
+            },
+            {
+                nombre: "Juan Carlos Pinzón",
+                empresa: 0,
+                producto: 0,
+                riqueza: 2,
+                total: 0.60,
+                perfil: "Sin Experiencia Empresarial",
+                color: "#dc2626",
+                detalles: {
+                    empresas: "Sin registro",
+                    productos: "Sin registro",
+                    patrimonio: "Salarios sector público/privado"
+                }
+            },
+            {
+                nombre: "Iván Cepeda",
+                empresa: 0,
+                producto: 0,
+                riqueza: 4,
+                total: 0.60,
+                perfil: "Sin Experiencia Empresarial",
+                color: "#dc2626",
+                detalles: {
+                    empresas: "Sin registro",
+                    productos: "Libro 'El Patrón' sobre Víctor Carranza",
+                    patrimonio: "Salarios como congresista"
+                }
+            },
+            {
+                nombre: "Vicky Dávila",
+                empresa: 0,
+                producto: 0,
+                riqueza: 2,
+                total: 0.40,
+                perfil: "Sin Experiencia Empresarial",
+                color: "#dc2626",
+                detalles: {
+                    empresas: "Sin registro",
+                    productos: "Sin registro",
+                    patrimonio: "Salarios como periodista/directora"
+                }
+            },
+            {
+                nombre: "Claudia López",
+                empresa: 0,
+                producto: 0,
+                riqueza: 2,
+                total: 0.40,
+                perfil: "Sin Experiencia Empresarial",
+                color: "#dc2626",
+                detalles: {
+                    empresas: "Sin registro",
+                    productos: "Sin registro",
+                    patrimonio: "Salarios funcionaria pública"
+                }
+            },
+            {
+                nombre: "David Luna",
+                empresa: 0,
+                producto: 0,
+                riqueza: 2,
+                total: 0.40,
+                perfil: "Sin Experiencia Empresarial",
+                color: "#dc2626",
+                detalles: {
+                    empresas: "Sin registro",
+                    productos: "Libros sobre IA y tecnología",
+                    patrimonio: "25+ años salarios sector público"
+                }
+            },
+            {
+                nombre: "Carolina Corcho",
+                empresa: 0,
+                producto: 0,
+                riqueza: 2,
+                total: 0.40,
+                perfil: "Sin Experiencia Empresarial",
+                color: "#dc2626",
+                detalles: {
+                    empresas: "Sin registro",
+                    productos: "Sin registro",
+                    patrimonio: "Salarios sector público"
+                }
+            }
+        ];
+
+        let selectedCandidate = null;
+        let sortBy = 'total';
+
+        function sortCandidatos(data, criterion) {
+            return [...data].sort((a, b) => {
+                if (criterion === 'total') return b.total - a.total;
+                if (criterion === 'empresa') return b.empresa - a.empresa;
+                if (criterion === 'producto') return b.producto - a.producto;
+                if (criterion === 'riqueza') return b.riqueza - a.riqueza;
+                return 0;
+            });
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('candidatosTable');
+            tbody.innerHTML = '';
+            
+            const sortedCandidatos = sortCandidatos(candidatos, sortBy);
+
+            sortedCandidatos.forEach((candidato, index) => {
+                // Fila principal
+                const row = document.createElement('tr');
+                row.style.borderLeft = `4px solid ${candidato.color}`;
+                row.dataset.candidato = candidato.nombre;
+                
+                row.innerHTML = `
+                    <td style="font-weight: 600; color: #334155;">${index + 1}</td>
+                    <td style="font-weight: 600; color: #1e293b;">${candidato.nombre}</td>
+                    <td class="center">
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill blue" style="width: ${candidato.empresa * 10}%"></div>
+                            </div>
+                            <span class="progress-text">${candidato.empresa}/10</span>
+                        </div>
+                    </td>
+                    <td class="center">
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill purple" style="width: ${candidato.producto * 10}%"></div>
+                            </div>
+                            <span class="progress-text">${candidato.producto}/10</span>
+                        </div>
+                    </td>
+                    <td class="center">
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill green" style="width: ${candidato.riqueza * 10}%"></div>
+                            </div>
+                            <span class="progress-text">${candidato.riqueza}/10</span>
+                        </div>
+                    </td>
+                    <td class="center">
+                        <span class="total-badge" style="background-color: ${candidato.color}">
+                            ${candidato.total.toFixed(2)}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="perfil-text">${candidato.perfil}</span>
+                    </td>
+                `;
+
+                row.addEventListener('click', () => {
+                    if (selectedCandidate === candidato.nombre) {
+                        selectedCandidate = null;
+                    } else {
+                        selectedCandidate = candidato.nombre;
+                    }
+                    renderTable();
+                });
+
+                tbody.appendChild(row);
+
+                // Fila de detalles (si está seleccionada)
+                if (selectedCandidate === candidato.nombre) {
+                    const detailsRow = document.createElement('tr');
+                    detailsRow.className = 'details-row';
+                    detailsRow.innerHTML = `
+                        <td colspan="7">
+                            <div class="details-content">
+                                <div class="details-grid">
+                                    <div class="detail-section">
+                                        <h4>
+                                            <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" style="color: #3b82f6;">
+                                                <path d="M3 21h18"></path>
+                                                <path d="M9 8h1"></path>
+                                                <path d="M14 8h1"></path>
+                                                <path d="M9 12h1"></path>
+                                                <path d="M14 12h1"></path>
+                                                <path d="M9 16h1"></path>
+                                                <path d="M14 16h1"></path>
+                                                <path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"></path>
+                                            </svg>
+                                            Empresas
+                                        </h4>
+                                        <p>${candidato.detalles.empresas}</p>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h4>
+                                            <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" style="color: #a855f7;">
+                                                <path d="M16.5 9.4 7.55 4.24"></path>
+                                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                                <polyline points="3.29 7 12 12 20.71 7"></polyline>
+                                                <line x1="12" y1="22" x2="12" y2="12"></line>
+                                            </svg>
+                                            Productos
+                                        </h4>
+                                        <p>${candidato.detalles.productos}</p>
+                                    </div>
+                                    <div class="detail-section">
+                                        <h4>
+                                            <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" style="color: #22c55e;">
+                                                <line x1="12" y1="2" x2="12" y2="22"></line>
+                                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                            </svg>
+                                            Patrimonio
+                                        </h4>
+                                        <p>${candidato.detalles.patrimonio}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(detailsRow);
+                }
+            });
+        }
+
+        // Event listeners para botones de filtro
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const newSort = e.target.dataset.sort;
+                sortBy = newSort;
+                
+                // Actualizar estilos de botones
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.className = 'filter-btn inactive';
+                });
+                
+                e.target.className = `filter-btn active-${newSort}`;
+                
+                renderTable();
+            });
+        });
+
+        // Renderizar tabla inicialmente
+        renderTable();
+    </script>
+</body>
+</html>
